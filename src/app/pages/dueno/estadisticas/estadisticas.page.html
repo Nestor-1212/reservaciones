@@ -1,0 +1,109 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Estadísticas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="estadisticas-content">
+
+  <!-- ── DISTRIBUCIÓN POR ESTADO ── -->
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="pie-chart-outline"></ion-icon>
+      <div>
+        <div class="section-title">Distribución por estado</div>
+        <div class="section-sub">Total de reservas registradas</div>
+      </div>
+    </div>
+    <div class="estado-grid">
+      <div class="estado-item" *ngFor="let e of estadoStats">
+        <div class="estado-icon" [style.background]="e.bg">
+          <ion-icon [name]="e.icon" [style.color]="e.color"></ion-icon>
+        </div>
+        <div class="estado-info">
+          <div class="estado-label">{{ e.label }}</div>
+          <div class="estado-bar-wrap">
+            <div class="estado-bar" [style.width.%]="e.pct" [style.background]="e.color"></div>
+          </div>
+          <div class="estado-footer">
+            <span class="estado-count">{{ e.count }}</span>
+            <span class="estado-pct">{{ e.pct | number:'1.0-0' }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HORARIOS MÁS POPULARES ── -->
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="time-outline"></ion-icon>
+      <div>
+        <div class="section-title">Horarios más populares</div>
+        <div class="section-sub">Reservas por bloque horario</div>
+      </div>
+    </div>
+    <div class="horarios-list">
+      <div class="horario-row" *ngFor="let h of horarioStats">
+        <div class="horario-time">{{ h.label }}</div>
+        <div class="horario-bar-wrap">
+          <div class="horario-bar"
+            [style.width.%]="h.pct"
+            [class.top]="h.isTop">
+          </div>
+        </div>
+        <div class="horario-meta">
+          <span class="horario-count">{{ h.count }}</span>
+          <ion-badge *ngIf="h.isTop" color="warning" class="top-badge">Popular</ion-badge>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOP 5 CLIENTES ── -->
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="trophy-outline"></ion-icon>
+      <div>
+        <div class="section-title">Top 5 clientes</div>
+        <div class="section-sub">Por cantidad de reservas</div>
+      </div>
+    </div>
+    <div class="top-list">
+      <div *ngFor="let c of top5; let i = index" class="top-row">
+        <div class="top-rank" [class.gold]="i===0" [class.silver]="i===1" [class.bronze]="i===2">
+          {{ i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i+1) }}
+        </div>
+        <div class="top-info">
+          <div class="top-name">{{ c.nombre }}</div>
+          <div class="top-cedula">Cédula: {{ c.cedula }}</div>
+        </div>
+        <div class="top-badge-count">
+          <span>{{ c.count }}</span>
+          <small>reservas</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PERSONAS POR DÍA ── -->
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="people-outline"></ion-icon>
+      <div>
+        <div class="section-title">Personas atendidas</div>
+        <div class="section-sub">Últimos 7 días</div>
+      </div>
+    </div>
+    <div class="personas-list">
+      <div class="personas-row" *ngFor="let row of personasByDay">
+        <div class="personas-day">{{ row.date }}</div>
+        <div class="personas-bar-wrap">
+          <div class="personas-bar" [style.width.%]="getPersonasPct(row.personas)"></div>
+        </div>
+        <div class="personas-num">{{ row.personas }}</div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

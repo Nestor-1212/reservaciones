@@ -1,0 +1,92 @@
+<ion-content class="login-content">
+  <div class="login-container">
+    <!-- Logo -->
+    <div class="logo-section">
+      <div class="logo-circle">
+        <ion-icon name="restaurant"></ion-icon>
+      </div>
+      <h1 class="logo-title">Las Nubes</h1>
+      <p class="logo-tagline">Reserva tu mesa fácilmente</p>
+    </div>
+
+    <!-- Card -->
+    <div class="login-card">
+
+      <!-- Step: Cédula -->
+      <ng-container *ngIf="step === 'cedula'">
+        <h2 class="card-title">Bienvenido</h2>
+        <p class="card-subtitle">Ingresa tu cédula para continuar</p>
+        <form [formGroup]="cedulaForm" (ngSubmit)="checkCedula()">
+          <ion-item class="custom-input" lines="none">
+            <ion-icon name="card-outline" slot="start" color="primary"></ion-icon>
+            <ion-input formControlName="cedula" type="number" placeholder="Número de cédula"
+              inputmode="numeric" [clearInput]="true"></ion-input>
+          </ion-item>
+          <ion-button expand="block" class="main-btn" type="submit" [disabled]="cedulaForm.invalid">
+            Continuar
+            <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+          </ion-button>
+        </form>
+      </ng-container>
+
+      <!-- Step: Password -->
+      <ng-container *ngIf="step === 'password'">
+        <h2 class="card-title">Ingresa tu contraseña</h2>
+        <p class="card-subtitle">Cédula: {{ cedulaForm.value.cedula }}</p>
+        <form [formGroup]="passwordForm" (ngSubmit)="doLogin()">
+          <ion-item class="custom-input" lines="none">
+            <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+            <ion-input formControlName="password" type="password" placeholder="Contraseña"></ion-input>
+          </ion-item>
+          <ion-button expand="block" class="main-btn" type="submit" [disabled]="passwordForm.invalid || isLoading">
+            <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+            <span *ngIf="!isLoading">Ingresar</span>
+          </ion-button>
+          <ion-button expand="block" fill="clear" class="back-btn" (click)="goBack()">
+            <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+            Cambiar cédula
+          </ion-button>
+        </form>
+      </ng-container>
+
+      <!-- Step: Register -->
+      <ng-container *ngIf="step === 'register'">
+        <h2 class="card-title">Crear cuenta</h2>
+        <p class="card-subtitle">Cédula: {{ cedulaForm.value.cedula }}</p>
+        <form [formGroup]="registerForm" (ngSubmit)="doRegister()">
+          <ion-item class="custom-input" lines="none">
+            <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+            <ion-input formControlName="nombre" type="text" placeholder="Nombre completo"></ion-input>
+          </ion-item>
+          <ion-item class="custom-input" lines="none">
+            <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+            <ion-input formControlName="password" type="password" placeholder="Contraseña"></ion-input>
+          </ion-item>
+          <ion-item class="custom-input" lines="none">
+            <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+            <ion-input formControlName="confirmPassword" type="password" placeholder="Confirmar contraseña"></ion-input>
+          </ion-item>
+          <ion-button expand="block" class="main-btn" type="submit" [disabled]="registerForm.invalid">
+            Registrarse
+            <ion-icon name="person-add-outline" slot="end"></ion-icon>
+          </ion-button>
+          <ion-button expand="block" fill="clear" class="back-btn" (click)="goBack()">
+            <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+            Volver
+          </ion-button>
+        </form>
+      </ng-container>
+
+    </div>
+
+    <!-- Demo chips -->
+    <div class="demo-section">
+      <p class="demo-title">Acceso rápido demo</p>
+      <div class="demo-chips">
+        <ion-chip *ngFor="let d of demos" (click)="useDemo(d)" class="demo-chip">
+          <ion-label>{{ d.label }}</ion-label>
+        </ion-chip>
+      </div>
+    </div>
+  </div>
+</ion-content>

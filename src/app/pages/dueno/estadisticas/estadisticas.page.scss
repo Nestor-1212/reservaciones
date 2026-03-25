@@ -1,0 +1,239 @@
+.estadisticas-content { --background: #ECFDF5; }
+
+/* Tarjeta de sección */
+.section-card {
+  background: white;
+  border-radius: 18px;
+  margin: 14px 14px 0;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(16,185,129,0.09);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #F1F5F9;
+
+  ion-icon {
+    font-size: 22px;
+    color: #10B981;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #064E3B;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    font-size: 12px;
+    color: #94A3B8;
+    margin-top: 1px;
+  }
+}
+
+/* ── DISTRIBUCIÓN POR ESTADO ── */
+.estado-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.estado-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .estado-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    ion-icon { font-size: 18px; }
+  }
+
+  .estado-info {
+    flex: 1;
+    min-width: 0;
+
+    .estado-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1E293B;
+      margin-bottom: 5px;
+    }
+
+    .estado-bar-wrap {
+      height: 6px;
+      background: #F1F5F9;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 4px;
+
+      .estado-bar {
+        height: 100%;
+        border-radius: 99px;
+        transition: width 0.5s ease;
+      }
+    }
+
+    .estado-footer {
+      display: flex;
+      justify-content: space-between;
+      .estado-count { font-size: 12px; font-weight: 700; color: #475569; }
+      .estado-pct   { font-size: 12px; color: #94A3B8; }
+    }
+  }
+}
+
+/* ── HORARIOS MÁS POPULARES ── */
+.horarios-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.horario-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .horario-time {
+    width: 94px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    flex-shrink: 0;
+  }
+
+  .horario-bar-wrap {
+    flex: 1;
+    height: 10px;
+    background: #F1F5F9;
+    border-radius: 99px;
+    overflow: hidden;
+
+    .horario-bar {
+      height: 100%;
+      background: #A7F3D0;
+      border-radius: 99px;
+      transition: width 0.5s ease;
+      &.top { background: linear-gradient(90deg, #10B981, #047857); }
+    }
+  }
+
+  .horario-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 70px;
+    justify-content: flex-end;
+
+    .horario-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: #064E3B;
+    }
+
+    .top-badge {
+      font-size: 9px;
+      --padding-start: 5px;
+      --padding-end: 5px;
+    }
+  }
+}
+
+/* ── TOP 5 ── */
+.top-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #F8FAFC;
+  &:last-child { border-bottom: none; }
+
+  .top-rank {
+    width: 32px;
+    text-align: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    &:not(.gold):not(.silver):not(.bronze) {
+      font-size: 13px;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+  }
+
+  .top-info {
+    flex: 1;
+    .top-name   { font-size: 14px; font-weight: 600; color: #1E293B; }
+    .top-cedula { font-size: 11px; color: #94A3B8; margin-top: 1px; }
+  }
+
+  .top-badge-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    span { font-size: 18px; font-weight: 700; color: #10B981; line-height: 1; }
+    small { font-size: 10px; color: #94A3B8; }
+  }
+}
+
+/* ── PERSONAS POR DÍA ── */
+.personas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.personas-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .personas-day {
+    width: 56px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    flex-shrink: 0;
+    text-transform: capitalize;
+  }
+
+  .personas-bar-wrap {
+    flex: 1;
+    height: 10px;
+    background: #F1F5F9;
+    border-radius: 99px;
+    overflow: hidden;
+
+    .personas-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #22C55E, #16A34A);
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+  }
+
+  .personas-num {
+    width: 28px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: #16A34A;
+  }
+}

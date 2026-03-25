@@ -1,0 +1,134 @@
+.login-content {
+  --background: linear-gradient(160deg, #10B981 0%, #A7F3D0 50%, #ECFDF5 100%);
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px 16px;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+
+  ion-icon {
+    font-size: 40px;
+    color: #10B981;
+  }
+}
+
+.logo-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: white;
+  margin: 0 0 4px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  letter-spacing: -0.5px;
+}
+
+.logo-tagline {
+  font-size: 14px;
+  color: rgba(255,255,255,0.88);
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 32px rgba(16,185,129,0.2);
+
+  .card-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #064E3B;
+    margin: 0 0 4px;
+  }
+
+  .card-subtitle {
+    font-size: 14px;
+    color: #64748B;
+    margin: 0 0 20px;
+  }
+}
+
+.custom-input {
+  background: #ECFDF5;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  --background: #ECFDF5;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+  border: 1.5px solid #A7F3D0;
+}
+
+.main-btn {
+  --background: #10B981;
+  --background-activated: #059669;
+  --border-radius: 12px;
+  height: 48px;
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.back-btn {
+  --color: #64748B;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.demo-section {
+  margin-top: 28px;
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+
+  .demo-title {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.demo-chips {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.demo-chip {
+  --background: rgba(255,255,255,0.9);
+  --color: #064E3B;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}

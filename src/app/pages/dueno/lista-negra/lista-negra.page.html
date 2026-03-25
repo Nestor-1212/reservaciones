@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Lista Negra</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="lista-negra-content">
+  <!-- Add form -->
+  <div class="add-card card-nubes">
+    <h3 class="add-title">
+      <ion-icon name="ban-outline" color="danger"></ion-icon>
+      Bloquear cédula
+    </h3>
+    <div class="add-row">
+      <ion-item lines="none" class="add-input">
+        <ion-icon name="card-outline" slot="start" color="medium"></ion-icon>
+        <ion-input [(ngModel)]="searchCedula" type="number" placeholder="Número de cédula" inputmode="numeric"
+          (keyup.enter)="addToBlacklist()"></ion-input>
+      </ion-item>
+      <ion-button color="danger" (click)="addToBlacklist()">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Count -->
+  <div class="section-title">Bloqueados ({{ entries.length }})</div>
+
+  <!-- Empty -->
+  <div *ngIf="entries.length === 0" class="empty-state">
+    <ion-icon name="checkmark-circle-outline"></ion-icon>
+    <h3>Lista vacía</h3>
+    <p>No hay cédulas bloqueadas actualmente</p>
+  </div>
+
+  <!-- List -->
+  <div *ngFor="let entry of entries" class="entry-card card-nubes">
+    <div class="entry-icon">
+      <ion-icon name="ban-outline" color="danger"></ion-icon>
+    </div>
+    <div class="entry-info">
+      <div class="entry-nombre">{{ entry.nombre }}</div>
+      <div class="entry-cedula">Cédula: {{ entry.cedula }}</div>
+    </div>
+    <ion-button fill="outline" color="success" size="small" (click)="removeFromBlacklist(entry.cedula)">
+      <ion-icon name="lock-open-outline" slot="start"></ion-icon>
+      Desbloquear
+    </ion-button>
+  </div>
+</ion-content>

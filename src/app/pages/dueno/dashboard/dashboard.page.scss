@@ -1,0 +1,113 @@
+.dashboard-content { --background: #ECFDF5; }
+
+.date-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #064E3B;
+  text-transform: capitalize;
+  ion-icon { color: #10B981; }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 0 14px 8px;
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  ion-icon { font-size: 22px; margin-bottom: 4px; }
+  .kpi-value { font-size: 28px; font-weight: 700; color: #10B981; }
+  .kpi-label { font-size: 12px; color: #64748B; }
+}
+
+.section-title {
+  padding: 12px 16px 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748B;
+  letter-spacing: 0.5px;
+}
+
+.card-nubes {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(16,185,129,0.12);
+  background: white;
+  padding: 14px 16px;
+  margin: 0 14px 14px;
+}
+
+.timeline-card {
+  .timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+
+    &:last-child { margin-bottom: 0; }
+
+    .timeline-hour { font-size: 13px; font-weight: 600; color: #64748B; width: 44px; }
+
+    .timeline-bar-wrap {
+      flex: 1;
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 5px;
+      overflow: hidden;
+
+      .timeline-bar {
+        height: 100%;
+        background: #10B981;
+        border-radius: 5px;
+        min-width: 2px;
+        transition: width 0.4s;
+
+        &.half { background: #EAB308; }
+        &.full { background: #EF4444; }
+      }
+    }
+
+    .timeline-count { font-size: 11px; color: #94A3B8; width: 36px; text-align: right; }
+  }
+}
+
+.activity-card {
+  .activity-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #F1F5F9;
+
+    &:last-child { border-bottom: none; }
+
+    .activity-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+
+      &.reserva { background: #EAB308; }
+      &.en-sitio { background: #3B82F6; }
+      &.completada { background: #22C55E; }
+      &.no-show { background: #EF4444; }
+      &.cancelada { background: #94A3B8; }
+    }
+
+    .activity-text { flex: 1; font-size: 13px; color: #1E293B; }
+    .activity-time { font-size: 11px; color: #94A3B8; }
+  }
+}

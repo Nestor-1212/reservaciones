@@ -1,0 +1,196 @@
+.panel-content { --background: #ECFDF5; }
+
+.date-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #064E3B;
+  text-transform: capitalize;
+  ion-icon { color: #10B981; }
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 6px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #10B981;
+    &.warn  { color: #EAB308; }
+    &.blue  { color: #3B82F6; }
+    &.green { color: #22C55E; }
+  }
+  .stat-label { font-size: 10px; color: #64748B; margin-top: 2px; }
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border-radius: 14px;
+  margin: 0 12px 12px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border: 1.5px solid #D1FAE5;
+
+  ion-icon { font-size: 18px; color: #10B981; flex-shrink: 0; }
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #1E293B;
+    background: transparent;
+    &::placeholder { color: #94A3B8; }
+  }
+
+  .clear-icon {
+    color: #94A3B8;
+    cursor: pointer;
+    font-size: 18px;
+  }
+}
+
+/* Section title */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748B;
+  letter-spacing: 0.5px;
+}
+
+/* Empty */
+.empty-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+  color: #94A3B8;
+  ion-icon { font-size: 40px; margin-bottom: 8px; }
+  p { font-size: 14px; text-align: center; margin: 0; }
+}
+
+/* Reservation card */
+.res-card {
+  background: white;
+  border-radius: 16px;
+  margin: 0 12px 12px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(16,185,129,0.1);
+  border-left: 4px solid #D1FAE5;
+
+  &.en-sitio {
+    border-left-color: #3B82F6;
+    background: #F0F6FF;
+  }
+}
+
+.res-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.estado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.reserva {
+    background: #FEF9C3;
+    color: #A16207;
+    ion-icon { color: #A16207; }
+  }
+  &.sitio {
+    background: #DBEAFE;
+    color: #1D4ED8;
+    ion-icon { color: #1D4ED8; }
+  }
+}
+
+.hora-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.res-cliente {
+  margin-bottom: 10px;
+
+  .cliente-nombre {
+    font-size: 16px;
+    font-weight: 700;
+    color: #064E3B;
+    margin-bottom: 5px;
+  }
+
+  .cliente-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    ion-icon { font-size: 14px; color: #10B981; }
+  }
+}
+
+.sin-confirmar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #D97706;
+  background: #FEF3C7;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  ion-icon { font-size: 14px; }
+}
+
+.res-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+
+  ion-button {
+    --border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}

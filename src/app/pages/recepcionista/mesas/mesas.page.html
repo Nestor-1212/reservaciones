@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mesas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mesas-content">
+
+  <!-- Resumen -->
+  <div class="summary-bar">
+    <div class="summary-item">
+      <div class="dot libre"></div>
+      <div>
+        <span class="count">{{ libreCount }}</span>
+        <span class="label">Libre{{ libreCount !== 1 ? 's' : '' }}</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="summary-item">
+      <div class="dot ocupada"></div>
+      <div>
+        <span class="count blue">{{ ocupadaCount }}</span>
+        <span class="label">Ocupada{{ ocupadaCount !== 1 ? 's' : '' }}</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="summary-item">
+      <div class="dot total"></div>
+      <div>
+        <span class="count gray">18</span>
+        <span class="label">Total</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid de mesas -->
+  <div class="mesas-grid">
+    <div *ngFor="let vm of mesas"
+      class="mesa-card"
+      [class.libre]="vm.table.estado === 'Libre'"
+      [class.ocupada]="vm.table.estado === 'Ocupada'"
+      (click)="tapMesa(vm)">
+
+      <!-- Número -->
+      <div class="mesa-num">Mesa {{ vm.table.numero }}</div>
+
+      <!-- Icono -->
+      <div class="mesa-icon">
+        <ion-icon [name]="vm.table.estado === 'Libre' ? 'restaurant-outline' : 'restaurant'"></ion-icon>
+      </div>
+
+      <!-- Libre -->
+      <div *ngIf="vm.table.estado === 'Libre'" class="mesa-libre-label">Disponible</div>
+
+      <!-- Ocupada: info del cliente -->
+      <ng-container *ngIf="vm.table.estado === 'Ocupada' && vm.reservation">
+        <div class="cliente-nombre">{{ vm.reservation.nombreCliente.split(' ')[0] }}</div>
+
+        <div class="mesa-meta">
+          <span class="meta-item">
+            <ion-icon name="people-outline"></ion-icon>
+            {{ vm.reservation.cantidadPersonas }}
+          </span>
+          <span class="meta-item tiempo" [class.alerta]="vm.elapsed.includes('h') && +vm.elapsed[0] >= 2">
+            <ion-icon name="timer-outline"></ion-icon>
+            {{ vm.elapsed || '...' }}
+          </span>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+
+</ion-content>

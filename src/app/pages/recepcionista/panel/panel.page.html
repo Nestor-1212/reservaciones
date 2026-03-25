@@ -1,0 +1,119 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Panel Recepción</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="panel-content">
+
+  <!-- Fecha -->
+  <div class="date-header">
+    <ion-icon name="calendar-outline"></ion-icon>
+    <span>{{ getTodayLabel() }}</span>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-value">{{ stats.total }}</div>
+      <div class="stat-label">Total Hoy</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value warn">{{ stats.enReserva }}</div>
+      <div class="stat-label">Pendientes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value blue">{{ stats.enSitio }}</div>
+      <div class="stat-label">En Mesa</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value green">{{ stats.completada }}</div>
+      <div class="stat-label">Completadas</div>
+    </div>
+  </div>
+
+  <!-- Buscador por cédula o nombre -->
+  <div class="search-box">
+    <ion-icon name="search-outline"></ion-icon>
+    <input
+      type="text"
+      placeholder="Buscar por cédula o nombre…"
+      [(ngModel)]="searchQuery"
+      (input)="onSearchChange()"
+      inputmode="search"
+    />
+    <ion-icon name="close-circle" class="clear-icon" *ngIf="searchQuery" (click)="clearSearch()"></ion-icon>
+  </div>
+
+  <!-- Lista unificada de hoy -->
+  <div class="section-title">
+    <span>Reservas del día</span>
+    <ion-badge [color]="filtered.length > 0 ? 'primary' : 'medium'">{{ filtered.length }}</ion-badge>
+  </div>
+
+  <div *ngIf="filtered.length === 0" class="empty-msg">
+    <ion-icon name="calendar-outline"></ion-icon>
+    <p *ngIf="!searchQuery">No hay reservas activas para hoy</p>
+    <p *ngIf="searchQuery">Sin resultados para "{{ searchQuery }}"</p>
+  </div>
+
+  <div *ngFor="let res of filtered" class="res-card" [class.en-sitio]="res.estado === 'En Sitio'">
+
+    <!-- Estado badge + hora -->
+    <div class="res-top">
+      <span class="estado-badge" [class.reserva]="res.estado === 'En Reserva'" [class.sitio]="res.estado === 'En Sitio'">
+        <ion-icon [name]="res.estado === 'En Sitio' ? 'restaurant' : 'time-outline'"></ion-icon>
+        {{ res.estado }}
+      </span>
+      <span class="hora-badge">{{ res.horaInicio }} – {{ res.horaFin }}</span>
+    </div>
+
+    <!-- Info del cliente -->
+    <div class="res-cliente">
+      <div class="cliente-nombre">{{ res.nombreCliente }}</div>
+      <div class="cliente-meta">
+        <span><ion-icon name="card-outline"></ion-icon> {{ res.cedula }}</span>
+        <span><ion-icon name="people-outline"></ion-icon> {{ res.cantidadPersonas }} pers.</span>
+        <span *ngIf="res.mesaAsignada">
+          <ion-icon name="restaurant-outline"></ion-icon> Mesa #{{ res.mesaAsignada }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Alerta sin confirmar -->
+    <div class="sin-confirmar" *ngIf="res.estado === 'En Reserva' && res.confirmacionAsistencia === 'pendiente'">
+      <ion-icon name="alert-circle-outline"></ion-icon> No confirmó asistencia
+    </div>
+
+    <!-- Acciones -->
+    <div class="res-acciones">
+
+      <!-- En Reserva: check-in + cancelar -->
+      <ng-container *ngIf="res.estado === 'En Reserva'">
+        <ion-button expand="block" color="primary" (click)="checkIn(res)">
+          <ion-icon name="log-in-outline" slot="start"></ion-icon>
+          Asignar Mesa
+        </ion-button>
+        <ion-button expand="block" color="danger" fill="outline" (click)="cancelReservation(res)">
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Cancelar Reservación
+        </ion-button>
+      </ng-container>
+
+      <!-- En Sitio: solo salida -->
+      <ng-container *ngIf="res.estado === 'En Sitio'">
+        <ion-button expand="block" color="medium" (click)="checkOut(res)">
+          <ion-icon name="exit-outline" slot="start"></ion-icon>
+          Registrar Salida
+        </ion-button>
+      </ng-container>
+
+    </div>
+  </div>
+
+</ion-content>

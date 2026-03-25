@@ -1,0 +1,101 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Las Nubes Design System */
+:root {
+  --ion-color-primary: #10B981;
+  --ion-color-primary-rgb: 16, 185, 129;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #059669;
+  --ion-color-primary-tint: #34D399;
+  --ion-background-color: #ECFDF5;
+  --ion-text-color: #1E293B;
+}
+
+/* Shared utility classes */
+.card-nubes {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.12);
+  background: white;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.badge-estado {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.reserva {
+    background: #FEF9C3;
+    color: #A16207;
+  }
+
+  &.en-sitio {
+    background: #DBEAFE;
+    color: #1D4ED8;
+  }
+
+  &.completada {
+    background: #DCFCE7;
+    color: #166534;
+  }
+
+  &.no-show {
+    background: #FEE2E2;
+    color: #DC2626;
+  }
+
+  &.cancelada {
+    background: #F1F5F9;
+    color: #64748B;
+  }
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #10B981;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 4px;
+  }
+}
+
+/* Scroll reaches bottom — account for tab bar + safe area (excluding modals) */
+ion-tabs ion-content,
+ion-router-outlet ion-content {
+  --padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+/* Disable dark mode overrides */

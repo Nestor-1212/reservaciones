@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Moderación de Reseñas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="moderacion-content">
+  <!-- Avg rating -->
+  <div class="avg-card card-nubes">
+    <div class="avg-stars">
+      <span *ngFor="let s of starsArray(5)" [style.color]="s <= avgRating ? '#EAB308' : '#E2E8F0'" style="font-size:28px">★</span>
+    </div>
+    <div class="avg-value">{{ avgRating }}/5</div>
+    <div class="avg-label">Calificación promedio ({{ feedbacks.length }} reseñas)</div>
+  </div>
+
+  <!-- Feedback list -->
+  <div class="section-title">Todas las reseñas</div>
+
+  <div *ngIf="feedbacks.length === 0" class="empty-state">
+    <ion-icon name="star-outline"></ion-icon>
+    <p>No hay reseñas aún</p>
+  </div>
+
+  <div *ngFor="let fb of feedbacks" class="fb-card card-nubes" [class.hidden]="!fb.visible">
+    <div class="fb-header">
+      <div class="fb-user">
+        <div class="fb-avatar">{{ fb.nombreCliente.charAt(0) }}</div>
+        <div>
+          <div class="fb-name">{{ fb.nombreCliente }}</div>
+          <div class="fb-date">{{ formatDate(fb.fecha) }}</div>
+        </div>
+      </div>
+      <ion-toggle [checked]="fb.visible" (ionChange)="toggleVisibility(fb)" color="primary">
+      </ion-toggle>
+    </div>
+    <div class="fb-stars">
+      <span *ngFor="let s of starsArray(5)" [style.color]="s <= fb.estrellas ? '#EAB308' : '#E2E8F0'">★</span>
+      <span class="fb-num">{{ fb.estrellas }}/5</span>
+    </div>
+    <p class="fb-comment" *ngIf="fb.comentario">{{ fb.comentario }}</p>
+    <div class="fb-visibility">
+      <ion-icon [name]="fb.visible ? 'eye-outline' : 'eye-off-outline'" [color]="fb.visible ? 'primary' : 'medium'"></ion-icon>
+      <span>{{ fb.visible ? 'Visible en reseñas' : 'Oculta' }}</span>
+    </div>
+  </div>
+</ion-content>

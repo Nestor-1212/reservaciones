@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Historial</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="historial-content">
+  <!-- Summary -->
+  <div class="stats-grid">
+    <div class="stat-item total"><span class="val">{{ stats.total }}</span><span class="lbl">Total</span></div>
+    <div class="stat-item reserva"><span class="val">{{ stats.enReserva }}</span><span class="lbl">En Reserva</span></div>
+    <div class="stat-item en-sitio"><span class="val">{{ stats.enSitio }}</span><span class="lbl">En Sitio</span></div>
+    <div class="stat-item completada"><span class="val">{{ stats.completada }}</span><span class="lbl">Completadas</span></div>
+    <div class="stat-item no-show"><span class="val">{{ stats.noShow }}</span><span class="lbl">No se presentó</span></div>
+    <div class="stat-item cancelada"><span class="val">{{ stats.cancelada }}</span><span class="lbl">Canceladas</span></div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-row">
+    <ion-item class="filter-item" lines="none">
+      <ion-label position="stacked">Fecha</ion-label>
+      <ion-input type="date" [(ngModel)]="filterFecha" (ionChange)="applyFilters()"></ion-input>
+    </ion-item>
+    <ion-item class="filter-item" lines="none">
+      <ion-label position="stacked">Estado</ion-label>
+      <ion-select [(ngModel)]="filterEstado" (ionChange)="applyFilters()" placeholder="Todos">
+        <ion-select-option value="">Todos</ion-select-option>
+        <ion-select-option value="En Reserva">En Reserva</ion-select-option>
+        <ion-select-option value="En Sitio">En Sitio</ion-select-option>
+        <ion-select-option value="Completada">Completada</ion-select-option>
+        <ion-select-option value="No se presentó">No se presentó</ion-select-option>
+        <ion-select-option value="Cancelada">Cancelada</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-button fill="clear" size="small" (click)="clearFilters()">
+      <ion-icon name="close-circle-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <div class="results-count">{{ filtered.length }} resultado{{ filtered.length !== 1 ? 's' : '' }}</div>
+
+  <div *ngFor="let res of filtered" class="res-card card-nubes">
+    <div class="res-top">
+      <div class="res-info">
+        <div class="res-name">{{ res.nombreCliente }}</div>
+        <div class="res-sub">{{ res.fecha }} · {{ res.horaInicio }} - {{ res.horaFin }}</div>
+      </div>
+      <span class="badge-estado" [class]="getEstadoClass(res.estado)">{{ res.estado }}</span>
+    </div>
+    <div class="res-details">
+      <span><ion-icon name="card-outline"></ion-icon> {{ res.cedula }}</span>
+      <span><ion-icon name="people-outline"></ion-icon> {{ res.cantidadPersonas }} pers.</span>
+      <span *ngIf="res.mesaAsignada"><ion-icon name="restaurant-outline"></ion-icon> Mesa #{{ res.mesaAsignada }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="filtered.length === 0" class="empty-state">
+    <ion-icon name="document-outline"></ion-icon>
+    <p>No hay reservas con estos filtros</p>
+  </div>
+</ion-content>

@@ -1,0 +1,60 @@
+.perfil-content { --background: #ECFDF5; }
+
+.profile-header {
+  background: linear-gradient(135deg, #10B981, #047857);
+  padding: 32px 24px 28px;
+  text-align: center;
+  color: white;
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    font-size: 30px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border: 3px solid rgba(255,255,255,0.5);
+  }
+
+  h2 { font-size: 22px; font-weight: 700; margin: 0 0 8px; }
+  .cedula { font-size: 13px; opacity: 0.8; margin: 6px 0 0; }
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 16px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  .stat-value { font-size: 26px; font-weight: 700; color: #10B981; }
+  .stat-label { font-size: 11px; color: #64748B; margin-top: 2px; }
+}
+
+.card-nubes {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(16,185,129,0.12);
+  background: white;
+  margin: 0 16px 16px;
+  overflow: hidden;
+}
+
+.info-card {
+  ion-item { --background: white; }
+  ion-label h3 { font-size: 13px; color: #64748B; }
+  ion-label p { font-size: 15px; color: #1E293B; font-weight: 500; }
+}
+
+.logout-section {
+  padding: 8px 16px 32px;
+}

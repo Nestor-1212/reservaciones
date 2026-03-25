@@ -1,0 +1,7 @@
+{
+  "name": "las-nubes",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

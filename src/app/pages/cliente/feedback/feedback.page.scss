@@ -1,0 +1,76 @@
+.feedback-content { --background: #ECFDF5; }
+
+.section-title {
+  padding: 16px 16px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748B;
+}
+
+.card-nubes {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(16,185,129,0.12);
+  background: white;
+  padding: 16px;
+  margin: 0 16px 12px;
+}
+
+.feedback-card {
+  .fb-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    ion-icon { font-size: 22px; margin-top: 2px; }
+    .fb-date { font-size: 15px; font-weight: 700; color: #064E3B; }
+    .fb-time { font-size: 13px; color: #64748B; }
+  }
+}
+
+.stars-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+
+  .star {
+    font-size: 32px;
+    color: #E2E8F0;
+    cursor: pointer;
+    transition: color 0.1s;
+    &.active { color: #EAB308; }
+  }
+}
+
+.comment-item {
+  --background: #F8FAFC;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  --padding-start: 12px;
+}
+
+.submit-btn { --border-radius: 10px; }
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px;
+  text-align: center;
+  ion-icon { font-size: 56px; color: #A7F3D0; margin-bottom: 16px; }
+  h3 { font-size: 18px; font-weight: 700; color: #064E3B; margin: 0 0 8px; }
+  p { font-size: 14px; color: #64748B; }
+}
+
+.past-feedback {
+  .past-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    .past-stars { font-size: 20px; letter-spacing: 2px; }
+    .past-date { font-size: 12px; color: #94A3B8; }
+  }
+  .past-comment { font-size: 14px; color: #475569; margin: 0; }
+}

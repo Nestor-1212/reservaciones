@@ -1,0 +1,198 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Las Nubes</ion-title>
+    <ion-buttons slot="end">
+      <ion-chip color="light" class="time-chip">
+        <ion-icon name="time-outline"></ion-icon>
+        <ion-label>{{ currentTime }}</ion-label>
+      </ion-chip>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="inicio-content">
+  <!-- Welcome -->
+  <div class="welcome-section">
+    <h2>Hola, {{ (user?.nombre || '').split(' ')[0] }} 👋</h2>
+    <p>¿Qué deseas hacer hoy?</p>
+  </div>
+
+  <!-- Status Card -->
+  <div class="card-nubes status-card" [class.open]="isOpen" [class.closed]="!isOpen">
+    <div class="status-icon">
+      <ion-icon [name]="isOpen ? 'restaurant' : 'moon-outline'"></ion-icon>
+    </div>
+    <div class="status-info">
+      <h3>Restaurante {{ isOpen ? 'Abierto' : 'Cerrado' }}</h3>
+      <p *ngIf="isOpen">Estamos listos para recibirte</p>
+      <p *ngIf="!isOpen">El restaurante está cerrado, pero puedes reservar para los próximos días</p>
+    </div>
+    <div class="status-badge" [class.open]="isOpen" [class.closed]="!isOpen">
+      {{ isOpen ? 'Abierto' : 'Cerrado' }}
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-title">Acciones rápidas</div>
+  <div class="actions-grid">
+    <div class="action-card" (click)="openModal()">
+      <ion-icon name="add-circle-outline" color="primary"></ion-icon>
+      <span>Nueva Reserva</span>
+    </div>
+    <div class="action-card" [routerLink]="['/cliente/tabs/mis-reservas']">
+      <ion-icon name="calendar-outline" color="primary"></ion-icon>
+      <span>Mis Reservas</span>
+    </div>
+    <div class="action-card" [routerLink]="['/cliente/tabs/feedback']">
+      <ion-icon name="star-outline" color="primary"></ion-icon>
+      <span>Feedback</span>
+    </div>
+    <div class="action-card" [routerLink]="['/cliente/tabs/perfil']">
+      <ion-icon name="person-outline" color="primary"></ion-icon>
+      <span>Mi Perfil</span>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="openModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<!-- Reservation Modal -->
+<ion-modal [isOpen]="showModal" (ionModalDidDismiss)="closeModal()" [breakpoints]="[0, 0.95, 1]" [initialBreakpoint]="0.95">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Nueva Reserva</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeModal()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="modal-content">
+      <!-- Steps indicator -->
+      <div class="steps-indicator">
+        <div *ngFor="let s of [1,2,3,4]; let i = index" class="step" [class.active]="currentStep === s" [class.done]="currentStep > s">
+          <div class="step-dot">{{ currentStep > s ? '✓' : s }}</div>
+          <div class="step-label">{{ ['Fecha','Personas','Horario','Confirmar'][i] }}</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Fecha -->
+      <div *ngIf="currentStep === 1" class="step-content">
+        <h3 class="step-title">Selecciona la fecha</h3>
+        <div class="date-list">
+          <div *ngFor="let d of availableDates" class="date-card"
+            [class.selected]="selectedDate === d.value"
+            [class.cerrado]="d.cerrado"
+            (click)="!d.cerrado && (selectedDate = d.value)">
+            <ion-icon [name]="d.cerrado ? 'ban-outline' : 'calendar-outline'"></ion-icon>
+            <span>{{ d.label }}</span>
+            <span *ngIf="d.cerrado" class="cerrado-tag">Cerrado</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Personas -->
+      <div *ngIf="currentStep === 2" class="step-content">
+        <h3 class="step-title">¿Cuántas personas?</h3>
+        <div class="personas-stepper">
+          <ion-button fill="outline" color="primary" (click)="selectedPersonas = selectedPersonas > 1 ? selectedPersonas - 1 : 1">
+            <ion-icon name="remove-outline"></ion-icon>
+          </ion-button>
+          <div class="personas-count">
+            <span class="personas-number">{{ selectedPersonas }}</span>
+            <span class="personas-label">personas</span>
+          </div>
+          <ion-button fill="outline" color="primary" (click)="selectedPersonas = selectedPersonas < 8 ? selectedPersonas + 1 : 8">
+            <ion-icon name="add-outline"></ion-icon>
+          </ion-button>
+        </div>
+        <p class="personas-hint">Máximo 8 personas por reserva</p>
+      </div>
+
+      <!-- Step 3: Horario -->
+      <div *ngIf="currentStep === 3" class="step-content">
+        <h3 class="step-title">Elige el horario</h3>
+        <div class="blocks-list">
+          <div *ngFor="let block of timeBlocks" class="block-card"
+            [class.selected]="selectedBlock === block.start"
+            [class.full]="block.isFull"
+            (click)="selectBlock(block)">
+            <div class="block-time">
+              <ion-icon name="time-outline"></ion-icon>
+              <span>{{ block.label }}</span>
+            </div>
+            <div class="block-info">
+              <div class="capacity-bar">
+                <div class="capacity-fill" [style.width.%]="getCapacityPercent(block.available)"></div>
+              </div>
+              <span class="capacity-text" [class.critical]="block.available < 10">
+                {{ block.isFull ? 'Completo' : block.available + ' lugares disponibles' }}
+              </span>
+            </div>
+            <ion-badge *ngIf="block.bloqueado" color="medium" class="full-badge">No disponible</ion-badge>
+            <ion-badge *ngIf="!block.bloqueado && block.isFull" color="danger" class="full-badge">Completo</ion-badge>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Confirmación -->
+      <div *ngIf="currentStep === 4" class="step-content">
+        <h3 class="step-title">Confirma tu reserva</h3>
+        <div class="summary-card">
+          <div class="summary-row">
+            <ion-icon name="calendar-outline" color="primary"></ion-icon>
+            <div>
+              <div class="summary-label">Fecha</div>
+              <div class="summary-value">{{ getSelectedDateLabel() }}</div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <ion-icon name="time-outline" color="primary"></ion-icon>
+            <div>
+              <div class="summary-label">Horario</div>
+              <div class="summary-value">{{ selectedBlock }} - {{ getSelectedBlockEnd() }}</div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <ion-icon name="people-outline" color="primary"></ion-icon>
+            <div>
+              <div class="summary-label">Personas</div>
+              <div class="summary-value">{{ selectedPersonas }} persona{{ selectedPersonas > 1 ? 's' : '' }}</div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <ion-icon name="person-outline" color="primary"></ion-icon>
+            <div>
+              <div class="summary-label">Reserva para</div>
+              <div class="summary-value">{{ user?.nombre }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Botones sticky dentro del content — más estable en sheet modals -->
+      <div class="modal-nav">
+        <ion-button fill="outline" color="medium" (click)="prevStep()" *ngIf="currentStep > 1">
+          <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+          Atrás
+        </ion-button>
+        <ion-button color="primary" (click)="nextStep()" *ngIf="currentStep < 4"
+          [disabled]="(currentStep === 1 && !selectedDate) || (currentStep === 3 && !selectedBlock)">
+          Siguiente
+          <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+        </ion-button>
+        <ion-button expand="block" color="primary" *ngIf="currentStep === 4" (click)="confirmReservation()">
+          <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+          Confirmar Reserva
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

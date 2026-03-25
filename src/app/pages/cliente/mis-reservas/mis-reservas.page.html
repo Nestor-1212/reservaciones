@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis Reservas</ion-title>
+    <ion-buttons slot="end">
+      <ion-chip color="light" class="total-chip" *ngIf="allReservations.length > 0">
+        {{ allReservations.length }} reservas
+      </ion-chip>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mis-reservas-content">
+  <!-- Empty state -->
+  <div *ngIf="allReservations.length === 0" class="empty-state">
+    <ion-icon name="calendar-outline"></ion-icon>
+    <h3>Sin reservas</h3>
+    <p>Aún no tienes reservas. ¡Haz tu primera reserva!</p>
+    <ion-button color="primary" [routerLink]="['/cliente/tabs/inicio']" fill="outline">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Nueva Reserva
+    </ion-button>
+  </div>
+
+  <!-- Reservations list -->
+  <div *ngIf="allReservations.length > 0" class="reservations-list">
+    <div *ngFor="let res of reservations" class="res-card card-nubes">
+
+      <!-- Confirmation prompt -->
+      <div *ngIf="res.estado === 'En Reserva' && res.confirmacionAsistencia === 'pendiente'" class="confirm-prompt">
+        <ion-icon name="notifications-outline" color="warning"></ion-icon>
+        <span>¿Asistirás a esta reserva?</span>
+        <div class="confirm-btns">
+          <ion-button size="small" color="success" (click)="confirmAttendance(res, true)">Sí</ion-button>
+          <ion-button size="small" color="danger" fill="outline" (click)="confirmAttendance(res, false)">No</ion-button>
+        </div>
+      </div>
+
+      <!-- Card header -->
+      <div class="res-header">
+        <div class="res-date">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>{{ formatDate(res.fecha) }}</span>
+        </div>
+        <span class="badge-estado" [class]="getEstadoClass(res.estado)">{{ res.estado }}</span>
+      </div>
+
+      <!-- Card body -->
+      <div class="res-body">
+        <div class="res-detail">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>{{ res.horaInicio }} - {{ res.horaFin }}</span>
+        </div>
+        <div class="res-detail">
+          <ion-icon name="people-outline"></ion-icon>
+          <span>{{ res.cantidadPersonas }} persona{{ res.cantidadPersonas > 1 ? 's' : '' }}</span>
+        </div>
+        <div class="res-detail" *ngIf="res.mesaAsignada">
+          <ion-icon name="restaurant-outline"></ion-icon>
+          <span>Mesa #{{ res.mesaAsignada }}</span>
+        </div>
+      </div>
+
+      <!-- Cancel button — visible y prominente -->
+      <div class="res-actions" *ngIf="res.estado === 'En Reserva'">
+        <ion-button expand="block" color="danger" (click)="cancelReservation(res)">
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Cancelar Reservación
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="totalPages > 1">
+      <ion-button fill="clear" size="small" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+      <ion-button
+        *ngFor="let p of pages"
+        [fill]="p === currentPage ? 'solid' : 'clear'"
+        [color]="p === currentPage ? 'primary' : 'medium'"
+        size="small"
+        (click)="goToPage(p)">
+        {{ p }}
+      </ion-button>
+      <ion-button fill="clear" size="small" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

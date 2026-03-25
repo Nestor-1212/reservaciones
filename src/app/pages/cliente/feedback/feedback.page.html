@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Feedback</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="feedback-content">
+
+  <!-- Pending feedback -->
+  <div *ngIf="pendingReservations.length > 0">
+    <div class="section-title">Califica tus visitas</div>
+    <div *ngFor="let res of pendingReservations" class="feedback-card card-nubes">
+      <div class="fb-header">
+        <ion-icon name="restaurant-outline" color="primary"></ion-icon>
+        <div>
+          <div class="fb-date">{{ formatDate(res.fecha) }}</div>
+          <div class="fb-time">{{ res.horaInicio }} – {{ res.horaFin }} · {{ res.cantidadPersonas }} personas</div>
+        </div>
+      </div>
+
+      <!-- Stars -->
+      <div class="stars-row">
+        <span *ngFor="let s of starsArray(5)" class="star" [class.active]="s <= getRating(res.id)" (click)="setRating(res.id, s)">
+          {{ s <= getRating(res.id) ? '★' : '☆' }}
+        </span>
+      </div>
+
+      <ion-item lines="none" class="comment-item">
+        <ion-textarea [(ngModel)]="commentMap[res.id]" placeholder="Comentario (opcional)" rows="2" auto-grow="true"></ion-textarea>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" size="small" class="submit-btn" (click)="submitFeedback(res)">
+        <ion-icon name="send-outline" slot="start"></ion-icon>
+        Enviar Calificación
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- No pending -->
+  <div *ngIf="pendingReservations.length === 0 && myFeedbacks.length === 0" class="empty-state">
+    <ion-icon name="star-outline"></ion-icon>
+    <h3>Sin visitas para calificar</h3>
+    <p>Una vez que completes tus reservas, podrás dejar tu opinión aquí.</p>
+  </div>
+
+  <!-- Past feedbacks -->
+  <div *ngIf="myFeedbacks.length > 0">
+    <div class="section-title">Mis calificaciones</div>
+    <div *ngFor="let fb of myFeedbacks" class="past-feedback card-nubes">
+      <div class="past-header">
+        <div class="past-stars">
+          <span *ngFor="let s of starsArray(5)" [style.color]="s <= fb.estrellas ? '#EAB308' : '#E2E8F0'">★</span>
+        </div>
+        <span class="past-date">{{ formatDate(fb.fecha) }}</span>
+      </div>
+      <p class="past-comment" *ngIf="fb.comentario">{{ fb.comentario }}</p>
+    </div>
+  </div>
+
+</ion-content>

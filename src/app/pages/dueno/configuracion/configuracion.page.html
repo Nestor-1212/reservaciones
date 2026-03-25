@@ -1,0 +1,162 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Configuración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="config-content">
+
+  <!-- ── HORARIO ── -->
+  <div class="config-section">
+    <div class="section-header">
+      <ion-icon name="time-outline"></ion-icon>
+      <div class="section-titles">
+        <div class="section-title">Horario del Restaurante</div>
+        <div class="section-sub">Apertura, cierre y duración de bloques</div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Hora de apertura</div>
+      <div class="select-row">
+        <ion-select [(ngModel)]="config.horarioInicio" (ionChange)="onHorarioChange()" interface="action-sheet" class="custom-select">
+          <ion-select-option *ngFor="let h of hourOptions" [value]="h">{{ h }}</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Hora de cierre</div>
+      <div class="select-row">
+        <ion-select [(ngModel)]="config.horarioFin" (ionChange)="onHorarioChange()" interface="action-sheet" class="custom-select">
+          <ion-select-option *ngFor="let h of hourOptions" [value]="h">{{ h }}</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Duración por bloque</div>
+      <div class="duration-pills">
+        <div class="duration-pill" [class.active]="config.duracionBloque === 1"    (click)="setDuracion(1)">1 hora</div>
+        <div class="duration-pill" [class.active]="config.duracionBloque === 1.5"  (click)="setDuracion(1.5)">1 h 30 min</div>
+        <div class="duration-pill" [class.active]="config.duracionBloque === 2"    (click)="setDuracion(2)">2 horas</div>
+      </div>
+    </div>
+
+    <!-- Preview de bloques -->
+    <div class="blocks-preview" *ngIf="blocks.length > 0">
+      <div class="preview-label">{{ blocks.length }} bloques generados</div>
+      <div class="blocks-chips">
+        <span *ngFor="let b of blocks" class="block-chip">{{ b.label }}</span>
+      </div>
+    </div>
+    <div class="empty-preview" *ngIf="blocks.length === 0">
+      Sin bloques con el horario actual
+    </div>
+
+    <ion-button expand="block" color="primary" class="save-btn" (click)="saveHorario()">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Guardar Horario
+    </ion-button>
+  </div>
+
+  <!-- ── DÍAS CERRADOS ── -->
+  <div class="config-section">
+    <div class="section-header">
+      <ion-icon name="calendar-clear-outline"></ion-icon>
+      <div class="section-titles">
+        <div class="section-title">Días Cerrados</div>
+        <div class="section-sub">El restaurante no atenderá estas fechas</div>
+      </div>
+    </div>
+
+    <div class="add-row">
+      <input type="date" [(ngModel)]="nuevoDia" [min]="todayStr" class="date-input" />
+      <ion-button size="small" color="danger" fill="solid" (click)="addDiaCerrado()" [disabled]="!nuevoDia">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Bloquear
+      </ion-button>
+    </div>
+
+    <div *ngIf="config.diasCerrados.length === 0" class="empty-list">
+      <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+      No hay días bloqueados
+    </div>
+
+    <div class="closed-list">
+      <div *ngFor="let d of config.diasCerrados" class="closed-item">
+        <div class="closed-item-info">
+          <ion-icon name="close-circle" color="danger"></ion-icon>
+          <span>{{ formatFecha(d) }}</span>
+        </div>
+        <ion-button fill="clear" color="medium" size="small" (click)="removeDiaCerrado(d)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HORAS CERRADAS ── -->
+  <div class="config-section">
+    <div class="section-header">
+      <ion-icon name="ban-outline"></ion-icon>
+      <div class="section-titles">
+        <div class="section-title">Horas No Disponibles</div>
+        <div class="section-sub">Bloquea franjas horarias en fechas específicas</div>
+      </div>
+    </div>
+
+    <div class="hora-form">
+      <div class="field-group">
+        <div class="field-label">Fecha</div>
+        <input type="date" [(ngModel)]="nuevaHora.fecha" [min]="todayStr" class="date-input" />
+      </div>
+      <div class="hora-range">
+        <div class="field-group half">
+          <div class="field-label">Desde</div>
+          <ion-select [(ngModel)]="nuevaHora.horaInicio" interface="action-sheet" class="custom-select small">
+            <ion-select-option *ngFor="let h of blockStartOptions" [value]="h">{{ h }}</ion-select-option>
+          </ion-select>
+        </div>
+        <div class="range-sep">–</div>
+        <div class="field-group half">
+          <div class="field-label">Hasta</div>
+          <ion-select [(ngModel)]="nuevaHora.horaFin" interface="action-sheet" class="custom-select small">
+            <ion-select-option *ngFor="let h of blockStartOptions" [value]="h">{{ h }}</ion-select-option>
+          </ion-select>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Motivo (opcional)</div>
+        <input type="text" [(ngModel)]="nuevaHora.motivo" placeholder="Ej: Evento privado, mantenimiento…" class="text-input" />
+      </div>
+      <ion-button expand="block" color="danger" fill="outline" (click)="addHoraCerrada()"
+        [disabled]="!nuevaHora.fecha || !nuevaHora.horaInicio || !nuevaHora.horaFin">
+        <ion-icon name="time-outline" slot="start"></ion-icon>
+        Bloquear franja horaria
+      </ion-button>
+    </div>
+
+    <div *ngIf="config.horasCerradas.length === 0" class="empty-list">
+      <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+      No hay franjas bloqueadas
+    </div>
+
+    <div class="closed-list">
+      <div *ngFor="let h of config.horasCerradas" class="closed-item hora-item">
+        <div class="closed-item-info column">
+          <span class="hora-fecha">{{ formatFecha(h.fecha) }}</span>
+          <span class="hora-range-label">
+            <ion-icon name="time-outline"></ion-icon>
+            {{ h.horaInicio }} – {{ h.horaFin }}
+            <span *ngIf="h.motivo" class="hora-motivo">· {{ h.motivo }}</span>
+          </span>
+        </div>
+        <ion-button fill="clear" color="medium" size="small" (click)="removeHoraCerrada(h.id)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
