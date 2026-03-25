@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-dueno-tabs',
@@ -7,7 +8,13 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class DuenoTabsPage {
+  private auth = inject(AuthService);
+
   blurActive(): void {
     (document.activeElement as HTMLElement)?.blur();
+  }
+
+  logout(): void {
+    this.auth.logout();
   }
 }

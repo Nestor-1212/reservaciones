@@ -14,27 +14,28 @@
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ── Logo ── */
 .logo-section {
   text-align: center;
   margin-bottom: 32px;
 }
 
 .logo-circle {
-  width: 80px;
-  height: 80px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   background: white;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 14px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
 
   ion-icon {
-    font-size: 40px;
+    font-size: 42px;
     color: #10B981;
   }
 }
@@ -55,6 +56,7 @@
   letter-spacing: 0.5px;
 }
 
+/* ── Card ── */
 .login-card {
   width: 100%;
   max-width: 400px;
@@ -73,28 +75,60 @@
   .card-subtitle {
     font-size: 14px;
     color: #64748B;
-    margin: 0 0 20px;
+    margin: 0 0 24px;
   }
 }
 
-.custom-input {
+/* ── Inputs ── */
+.input-group {
+  display: flex;
+  align-items: center;
   background: #ECFDF5;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  --background: #ECFDF5;
-  --padding-start: 12px;
-  --inner-padding-end: 12px;
   border: 1.5px solid #A7F3D0;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  padding: 0 14px;
+  transition: border-color 0.2s;
+
+  &:focus-within {
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
+  }
+
+  .input-icon {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+    flex-shrink: 0;
+
+    ion-icon {
+      font-size: 20px;
+      color: #10B981;
+    }
+  }
 }
 
+.styled-input {
+  --background: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-size: 15px;
+  color: #1E293B;
+  flex: 1;
+}
+
+/* ── Botones ── */
 .main-btn {
   --background: #10B981;
   --background-activated: #059669;
-  --border-radius: 12px;
-  height: 48px;
+  --border-radius: 14px;
+  height: 50px;
   margin-top: 8px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 16px;
+  letter-spacing: 0.3px;
 }
 
 .back-btn {
@@ -103,6 +137,7 @@
   margin-top: 4px;
 }
 
+/* ── Demo ── */
 .demo-section {
   margin-top: 28px;
   text-align: center;
@@ -110,11 +145,12 @@
   max-width: 400px;
 
   .demo-title {
-    font-size: 13px;
+    font-size: 12px;
     color: rgba(255,255,255,0.8);
     margin-bottom: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
+    font-weight: 600;
   }
 }
 
@@ -130,5 +166,5 @@
   --color: #064E3B;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }

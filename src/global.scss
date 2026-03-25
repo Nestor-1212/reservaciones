@@ -98,4 +98,74 @@ ion-router-outlet ion-content {
   --padding-bottom: calc(72px + env(safe-area-inset-bottom));
 }
 
+/* ── Responsive: menú lateral izquierdo (tablet / desktop ≥ 768px) ── */
+@media (min-width: 768px) {
+  /* Convierte el tab-bar en barra lateral fija a la izquierda */
+  ion-tab-bar {
+    position: fixed !important;
+    left: 0 !important;
+    right: auto !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 88px !important;
+    height: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    overflow-y: auto !important;
+    box-shadow: 4px 0 16px rgba(16, 185, 129, 0.12) !important;
+    border-top: none !important;
+    padding-bottom: 0 !important;
+    padding-top: env(safe-area-inset-top) !important;
+    z-index: 100 !important;
+  }
+
+  /* Cada botón ocupa todo el ancho del sidebar */
+  ion-tab-button {
+    min-height: 72px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Indicador visual activo: línea derecha verde */
+  ion-tab-button[aria-selected="true"] {
+    background: #ECFDF5 !important;
+    border-right: 3px solid #10B981 !important;
+  }
+
+  /* Botón de cierre de sesión al fondo del sidebar */
+  .tab-logout {
+    min-height: 72px !important;
+    flex: none !important;
+    width: 100% !important;
+    margin-top: auto;
+    border-top: 1px solid #D1FAE5;
+  }
+
+  /* Evitar que el contenido quede tapado por el sidebar izquierdo */
+  body:has(ion-tab-bar) .ion-page {
+    padding-left: 88px !important;
+    padding-right: 0 !important;
+  }
+
+  /* Excluir modales, popovers y overlays del offset del sidebar */
+  ion-modal .ion-page,
+  ion-popover .ion-page,
+  ion-action-sheet .ion-page {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  ion-modal {
+    --width: 100% !important;
+    --max-width: 100% !important;
+    --offset-x: 0 !important;
+  }
+
+  /* En desktop el padding-bottom de scroll ya no es necesario */
+  body:has(ion-tab-bar) ion-content {
+    --padding-bottom: 0 !important;
+  }
+}
+
 /* Disable dark mode overrides */

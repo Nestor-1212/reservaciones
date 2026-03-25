@@ -18,9 +18,8 @@ export class LoginPage implements OnInit {
   private toast = inject(ToastController);
   private configService = inject(ConfigService);
 
-  step: 'cedula' | 'password' | 'register' = 'cedula';
-  cedulaForm!: FormGroup;
-  passwordForm!: FormGroup;
+  step: 'login' | 'register' = 'login';
+  loginForm!: FormGroup;
   registerForm!: FormGroup;
   isLoading = false;
 
@@ -31,33 +30,29 @@ export class LoginPage implements OnInit {
   ];
 
   ngOnInit(): void {
-    this.cedulaForm = this.fb.group({ cedula: ['', [Validators.required, Validators.minLength(6)]] });
-    this.passwordForm = this.fb.group({ password: ['', [Validators.required, Validators.minLength(4)]] });
+    this.loginForm = this.fb.group({
+      cedula: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(4)]]
+    });
     this.registerForm = this.fb.group({
       nombre: ['', [Validators.required, Validators.minLength(3)]],
       password: ['', [Validators.required, Validators.minLength(4)]],
       confirmPassword: ['', Validators.required]
     });
 
-    // Auto-redirect if already logged in
     const user = this.auth.getCurrentUser();
     if (user) this.navigateByRole(user.rol);
   }
 
-  checkCedula(): void {
-    if (this.cedulaForm.invalid) return;
-    const cedula = this.cedulaForm.value.cedula.trim();
-    if (this.auth.cedulaExists(cedula)) {
-      this.step = 'password';
-    } else {
-      this.step = 'register';
-    }
-  }
-
   doLogin(): void {
-    if (this.passwordForm.invalid) return;
-    const cedula = this.cedulaForm.value.cedula.trim();
-    const password = this.passwordForm.value.password;
+    if (this.loginForm.invalid) return;
+    const cedula = this.loginForm.value.cedula.trim();
+    const password = this.loginForm.value.password;
+
+    if (!this.auth.cedulaExists(cedula)) {
+      this.step = 'register';
+      return;
+    }
 
     if (this.configService.isBlacklisted(cedula)) {
       this.showToast('Tu cuenta está bloqueada. Contacta al administrador.', 'danger');
@@ -81,7 +76,7 @@ export class LoginPage implements OnInit {
       this.showToast('Las contraseñas no coinciden', 'danger');
       return;
     }
-    const cedula = this.cedulaForm.value.cedula.trim();
+    const cedula = this.loginForm.value.cedula.trim();
 
     if (this.configService.isBlacklisted(cedula)) {
       this.showToast('Tu cédula está bloqueada. Contacta al administrador.', 'danger');
@@ -94,14 +89,11 @@ export class LoginPage implements OnInit {
   }
 
   useDemo(demo: { cedula: string; password: string }): void {
-    this.cedulaForm.patchValue({ cedula: demo.cedula });
-    this.step = 'password';
-    this.passwordForm.patchValue({ password: demo.password });
+    this.loginForm.patchValue({ cedula: demo.cedula, password: demo.password });
   }
 
   goBack(): void {
-    this.step = 'cedula';
-    this.passwordForm.reset();
+    this.step = 'login';
     this.registerForm.reset();
   }
 

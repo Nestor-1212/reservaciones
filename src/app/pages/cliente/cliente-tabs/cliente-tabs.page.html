@@ -1,20 +1,30 @@
 <ion-tabs (ionTabsWillChange)="blurActive()">
   <ion-tab-bar slot="bottom">
+
     <ion-tab-button tab="inicio">
-      <ion-icon name="home-outline"></ion-icon>
+      <ion-icon name="home"></ion-icon>
       <ion-label>Inicio</ion-label>
     </ion-tab-button>
+
     <ion-tab-button tab="mis-reservas">
-      <ion-icon name="calendar-outline"></ion-icon>
-      <ion-label>Mis Reservas</ion-label>
+      <ion-icon name="calendar"></ion-icon>
+      <ion-label>Reservas</ion-label>
     </ion-tab-button>
+
     <ion-tab-button tab="feedback">
-      <ion-icon name="star-outline"></ion-icon>
+      <ion-icon name="star"></ion-icon>
       <ion-label>Feedback</ion-label>
     </ion-tab-button>
+
     <ion-tab-button tab="perfil">
-      <ion-icon name="person-circle-outline"></ion-icon>
+      <ion-icon name="person-circle"></ion-icon>
       <ion-label>Perfil</ion-label>
     </ion-tab-button>
+
+    <div class="tab-logout" (click)="logout()" role="button" tabindex="0">
+      <ion-icon name="log-out"></ion-icon>
+      <ion-label>Salir</ion-label>
+    </div>
+
   </ion-tab-bar>
 </ion-tabs>

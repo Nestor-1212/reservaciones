@@ -1,20 +1,30 @@
 <ion-tabs (ionTabsWillChange)="blurActive()">
   <ion-tab-bar slot="bottom">
+
     <ion-tab-button tab="panel">
-      <ion-icon name="grid-outline"></ion-icon>
+      <ion-icon name="grid"></ion-icon>
       <ion-label>Panel</ion-label>
     </ion-tab-button>
+
     <ion-tab-button tab="mesas">
-      <ion-icon name="restaurant-outline"></ion-icon>
+      <ion-icon name="restaurant"></ion-icon>
       <ion-label>Mesas</ion-label>
     </ion-tab-button>
+
     <ion-tab-button tab="buscar">
-      <ion-icon name="search-outline"></ion-icon>
+      <ion-icon name="search"></ion-icon>
       <ion-label>Buscar</ion-label>
     </ion-tab-button>
+
     <ion-tab-button tab="historial">
-      <ion-icon name="time-outline"></ion-icon>
+      <ion-icon name="time"></ion-icon>
       <ion-label>Historial</ion-label>
     </ion-tab-button>
+
+    <div class="tab-logout" (click)="logout()" role="button" tabindex="0">
+      <ion-icon name="log-out"></ion-icon>
+      <ion-label>Salir</ion-label>
+    </div>
+
   </ion-tab-bar>
 </ion-tabs>
